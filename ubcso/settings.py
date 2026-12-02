@@ -132,6 +132,10 @@ if all([pg_user, pg_password, pg_host, pg_port, pg_database]):
 else:
     # Check for existing DATABASE_URL
     database_url = os.getenv('DATABASE_URL')
+    from urllib.parse import urlsplit
+    print("DATABASE_URL scheme:", urlsplit(database_url).scheme if database_url else "EMPTY")
+    print("DATABASE_URL starts correctly:", database_url.startswith(("postgresql://", "postgres://")) if database_url else False)
+    print("DATABASE_URL has extra whitespace:", database_url != database_url.strip() if database_url else False)
     if database_url:
         DATABASES = {
             'default': dj_database_url.config(
