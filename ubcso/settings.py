@@ -245,6 +245,10 @@ _extra_origins = os.getenv('CSRF_TRUSTED_ORIGINS', '')
 if _extra_origins:
     _csrf_origins.extend(_extra_origins.split(','))
 CSRF_TRUSTED_ORIGINS = _csrf_origins
+if os.getenv('RENDER_EXTERNAL_HOSTNAME'):
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{os.getenv('RENDER_EXTERNAL_HOSTNAME')}"
+    )
 
 # ─── Celery ───────────────────────────────────────────────────────────────────
 CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL', 'redis://localhost:6379/0')
